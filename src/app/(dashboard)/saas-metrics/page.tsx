@@ -8,7 +8,6 @@ import { checkPermission } from '@/lib/rbac';
 import { useRole } from '@/hooks/use-role';
 import { useRouter } from 'next/navigation';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import useGetAdminDashboard from '@/hooks/useGetAdminDashboard';
 
 export default function SaasMetricsPage() {
   const { role, isLoading: isRoleLoading } = useRole();
@@ -16,7 +15,6 @@ export default function SaasMetricsPage() {
 
   // Use the new hook for fetching dashboard data
   const { data: metrics, loading, error } = useGetAdminDashboard();
-
   const hasPermission = checkPermission('/saas-metrics', role);
 
   React.useEffect(() => {

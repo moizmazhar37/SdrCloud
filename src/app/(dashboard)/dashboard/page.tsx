@@ -8,9 +8,16 @@ import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DollarSign, Users, TrendingUp, Activity, ArrowUpIcon, ArrowDownIcon, MoreHorizontal, Calendar } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell, AreaChart, Area } from 'recharts';
+import useGetAdminDashboard from '@/hooks/useGetAdminDashboard';
 
 export default function DashboardPage() {
   const [loading, setLoading] = React.useState(true);
+
+  const { data: adminDashboardData, loading: adminLoading, error: adminError } = useGetAdminDashboard();
+
+  console.log('Admin Dashboard Data:', adminDashboardData);
+  console.log('Admin Dashboard Loading:', adminLoading);
+  console.log('Admin Dashboard Error:', adminError);
 
   React.useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 500);
