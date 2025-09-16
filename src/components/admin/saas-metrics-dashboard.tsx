@@ -47,17 +47,28 @@ const KpiCard = ({ title, value, change, changeType, icon: Icon, note }: { title
 export function SaasMetricsDashboard({ initialMetrics }: { initialMetrics: any }) {
   const [metrics, setMetrics] = React.useState(initialMetrics);
 
-  if (!metrics) {
+  if (!metrics || !metrics.mrr) {
       return <div>Loading...</div> // Or a skeleton loader
   }
+
+  // Ensure all required properties exist with defaults
+  const safeMetrics = {
+    mrr: metrics.mrr || 0,
+    mrrGrowthRate: metrics.mrrGrowthRate || 0,
+    arr: metrics.arr || 0,
+    activeCustomers: metrics.activeCustomers || 0,
+    netNewCustomers: metrics.netNewCustomers || 0,
+    ltv: metrics.ltv || 0,
+    ...metrics
+  };
   
   return (
     <div className="flex flex-col flex-1 space-y-6 h-full">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard title="Monthly Recurring Revenue" value={`$${metrics.mrr.toLocaleString()}`} change={`${metrics.mrrGrowthRate.toFixed(1)}%`} changeType="increase" icon={DollarSign} note="from last month" />
-        <KpiCard title="Annual Recurring Revenue" value={`$${metrics.arr.toLocaleString()}`} icon={DollarSign} note="" />
-        <KpiCard title="Active Customers" value={metrics.activeCustomers.toString()} change={`+${metrics.netNewCustomers}`} changeType="increase" icon={Users} note="this month" />
-        <KpiCard title="Customer Lifetime Value" value={`$${metrics.ltv.toLocaleString('en-US', { maximumFractionDigits: 0 })}`} icon={TrendingUp} note="avg. customer lifespan" />
+        <KpiCard title="Monthly Recurring Revenue" value={`$${safeMetrics.mrr.toLocaleString()}`} change={`${safeMetrics.mrrGrowthRate.toFixed(1)}%`} changeType="increase" icon={DollarSign} note="from last month" />
+        <KpiCard title="Annual Recurring Revenue" value={`$${safeMetrics.arr.toLocaleString()}`} icon={DollarSign} note="" />
+        <KpiCard title="Active Customers" value={safeMetrics.activeCustomers.toString()} change={`+${safeMetrics.netNewCustomers}`} changeType="increase" icon={Users} note="this month" />
+        <KpiCard title="Customer Lifetime Value" value={`$${safeMetrics.ltv.toLocaleString('en-US', { maximumFractionDigits: 0 })}`} icon={TrendingUp} note="avg. customer lifespan" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

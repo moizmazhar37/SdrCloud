@@ -22,8 +22,6 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { useToast } from '@/hooks/use-toast';
-import { onAuthStateChangedHelper } from '@/lib/firebase/auth';
-import type { User } from 'firebase/auth';
 import { uploadFile } from '@/lib/firebase/storage';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useRole } from '@/hooks/use-role';
@@ -97,38 +95,27 @@ export default function ProfilePage() {
     const { toast } = useToast();
     const { userProfile, updateProfile, isLoading, isReadOnly } = useRole();
     
-    const [user, setUser] = React.useState<User | null>(null);
     const [name, setName] = React.useState('');
-    
     const [isUploading, setIsUploading] = React.useState(false);
     const [isSaving, setIsSaving] = React.useState(false);
-    
+
     const fileInputRef = React.useRef<HTMLInputElement>(null);
 
     React.useEffect(() => {
         setBreadcrumbs([{ label: 'Profile', href: '/profile' }]);
-        
-        const unsubscribe = onAuthStateChangedHelper((fbUser) => {
-            if (fbUser) {
-                setUser(fbUser);
-            }
-        });
-        return () => unsubscribe();
-    }, [setBreadcrumbs]);
 
-    React.useEffect(() => {
         if (userProfile) {
-            setName(userProfile.name);
+            setName(userProfile.name || '');
         }
-    }, [userProfile]);
+    }, [setBreadcrumbs, userProfile]);
 
 
     const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-        if (event.target.files && event.target.files[0] && user) {
+        if (event.target.files && event.target.files[0] && userProfile) {
             const file = event.target.files[0];
             setIsUploading(true);
             try {
-                const filePath = `profile-pictures/${user.uid}/${file.name}`;
+                const filePath = `profile-pictures/${userProfile.id}/${file.name}`;
                 const downloadURL = await uploadFile(file, filePath);
                 await updateProfile({ avatarUrl: downloadURL });
                 toast({ title: 'Success', description: 'Profile picture updated.' });
@@ -142,7 +129,7 @@ export default function ProfilePage() {
     }
 
     const handleRemoveImage = async () => {
-        if (user) {
+        if (userProfile) {
             try {
                 await updateProfile({ avatarUrl: '' });
                 toast({ title: 'Success', description: 'Profile picture removed.' });

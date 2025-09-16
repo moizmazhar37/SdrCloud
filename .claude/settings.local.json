@@ -4,7 +4,11 @@
       "Bash(npm run dev:*)",
       "Bash(rd:*)",
       "Bash(powershell:*)",
-      "Bash(npm install)"
+      "Bash(npm install)",
+      "Bash(npm install axios yup sonner)",
+      "Bash(npm run build:*)",
+      "Bash(npx tsc:*)",
+      "Bash(node:*)"
     ],
     "deny": [],
     "ask": []

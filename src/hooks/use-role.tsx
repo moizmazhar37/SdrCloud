@@ -6,8 +6,8 @@
 import React, { createContext, useContext, useState, useMemo, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { getUserProfile, UserProfile, updateUserProfile as firebaseUpdateUserProfile, getSystemNotifications, getCampaigns, getAgents, getProspects, getIdentifiedVisitors, getDemoLeads, getReusableFlows } from '@/lib/data';
-import { onAuthStateChangedHelper } from '@/lib/firebase/auth';
-import type { User } from 'firebase/auth';
+import { onAuthStateChanged } from '@/lib/auth';
+import type { AuthUser } from '@/lib/auth';
 import { checkPermission as rbacCheck } from '@/lib/rbac';
 import { subDays } from 'date-fns';
 
@@ -21,7 +21,7 @@ interface RoleContextType {
   originalRole: UserRole | null;
   isReadOnly: boolean;
   userProfile: UserProfile | null;
-  firebaseUser: User | null;
+  firebaseUser: AuthUser | null;
   checkPermission: (path: string, roleToCheck?: UserRole) => boolean;
   setRole: (impersonatedUser: UserProfile) => Promise<void>;
   updateProfile: (data: Partial<Omit<UserProfile, 'id' | 'email'>>) => Promise<void>;
@@ -40,7 +40,7 @@ const RoleContext = createContext<RoleContextType | undefined>(undefined);
 export const RoleProvider = ({ children }: { children: React.ReactNode }) => {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [originalUserProfile, setOriginalUserProfile] = useState<UserProfile | null>(null);
-  const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
+  const [firebaseUser, setFirebaseUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
@@ -124,7 +124,7 @@ export const RoleProvider = ({ children }: { children: React.ReactNode }) => {
 
   // Effect for authenticating and fetching the initial user profile
   useEffect(() => {
-    const unsubscribe = onAuthStateChangedHelper(async (user) => {
+    const unsubscribe = onAuthStateChanged(async (user) => {
       setIsLoading(true);
       if (user) {
         setFirebaseUser(user);
@@ -134,10 +134,10 @@ export const RoleProvider = ({ children }: { children: React.ReactNode }) => {
           const impersonated = JSON.parse(storedImpersonation);
           currentProfile = impersonated;
           await setProfile(impersonated, true);
-          const original = await getUserProfile(user.uid);
+          const original = await getUserProfile(user.id);
           setOriginalUserProfile(original);
         } else {
-          const profile = await getUserProfile(user.uid);
+          const profile = await getUserProfile(user.id);
           currentProfile = profile;
           await setProfile(profile);
           setOriginalUserProfile(null);

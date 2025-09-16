@@ -11,8 +11,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { onAuthStateChangedHelper } from '@/lib/firebase/auth';
-import type { User } from 'firebase/auth';
+import { onAuthStateChanged } from '@/lib/auth';
+import type { AuthUser } from '@/lib/auth';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
@@ -24,12 +24,12 @@ const navLinks = [
 ];
 
 export const Header = () => {
-    const [user, setUser] = React.useState<User | null>(null);
+    const [user, setUser] = React.useState<AuthUser | null>(null);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
     const pathname = usePathname();
 
     React.useEffect(() => {
-        const unsubscribe = onAuthStateChangedHelper(setUser);
+        const unsubscribe = onAuthStateChanged(setUser);
         // Cleanup subscription on unmount
         return () => unsubscribe();
     }, []);

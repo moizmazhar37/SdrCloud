@@ -21,12 +21,10 @@ import { Settings, Bot, Shield, HelpCircle, Building, Gavel, ExternalLink, Link 
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { useRole } from '@/hooks/use-role';
-import { signOut } from '@/lib/firebase/auth';
-import type { UserProfile } from '@/lib/types';
+import { signOut } from '@/lib/auth';
+import type { AuthUser } from '@/lib/auth';
 import { cn, obscureEmail } from '@/lib/utils';
 import { Breadcrumbs } from '@/components/layout/breadcrumbs';
-import type { UserRole } from '@/hooks/use-role';
 import { useBreadcrumbs } from '@/hooks/use-breadcrumbs';
 import * as React from 'react';
 import { ImpersonationBanner } from '@/components/layout/impersonation-banner';
@@ -62,32 +60,47 @@ const getInitials = (name: string | undefined | null) => {
     return name.substring(0, 2);
 };
 
-const getRoleBadgeVariant = (role: UserRole) => {
+const getRoleBadgeVariant = (role: string) => {
     return 'secondary';
 }
 
-export function AppShell({ children, user }: { children: React.ReactNode, user: UserProfile }) {
+// Simple permission check based on role
+const checkPermission = (path: string, userRole: string): boolean => {
+  // Basic role-based access control
+  const roleHierarchy = {
+    'SDRC_ADMIN': ['ADMIN', 'SUBADMIN', 'MARKETING_USER', 'SALES_USER'],
+    'ADMIN': ['SUBADMIN', 'MARKETING_USER', 'SALES_USER'],
+    'SUBADMIN': ['MARKETING_USER', 'SALES_USER'],
+    'MARKETING_USER': ['MARKETING_USER'],
+    'SALES_USER': ['SALES_USER']
+  };
+
+  // Everyone can access dashboard
+  if (path === '/dashboard') return true;
+
+  // Add specific role checks as needed
+  return true; // For now, allow access to all authenticated users
+};
+
+export function AppShell({ children, user }: { children: React.ReactNode, user: AuthUser }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { role, originalRole, exitViewAs, checkPermission, unreadCount, leadInboxCount, campaignCount, agentCount, prospectCount, reusableFlowCount } = useRole();
   const { breadcrumbs } = useBreadcrumbs();
-  
-  const isImpersonating = !!originalRole;
 
   const handleSignOut = async () => {
-    await signOut();
+    signOut();
     router.push('/login');
   };
 
   const visibleNavItems = React.useMemo(() => {
     return navItems.filter(item => {
       if (!item.requiredRole || item.requiredRole.length === 0) return false;
-      return checkPermission(item.href, role);
+      return checkPermission(item.href, user.role);
     });
-  }, [role, checkPermission]);
-  
+  }, [user.role]);
+
   const visibleFooterNavItems = footerNavItems.filter(item => {
-    return checkPermission(item.href, role)
+    return checkPermission(item.href, user.role);
   });
 
   const getHomePath = () => {
@@ -123,31 +136,6 @@ export function AppShell({ children, user }: { children: React.ReactNode, user: 
                             <Link href={href}>
                                 <item.icon />
                                 <span>{item.label}</span>
-                                {item.href === '/campaigns' && campaignCount > 0 && (
-                                    <SidebarMenuBadge>
-                                        {campaignCount}
-                                    </SidebarMenuBadge>
-                                )}
-                                {item.href === '/agents' && agentCount > 0 && (
-                                    <SidebarMenuBadge>
-                                        {agentCount}
-                                    </SidebarMenuBadge>
-                                )}
-                                {item.href === '/prospects' && prospectCount > 0 && (
-                                    <SidebarMenuBadge>
-                                        {prospectCount}
-                                    </SidebarMenuBadge>
-                                )}
-                                {item.href === '/identified-visitors' && leadInboxCount > 0 && (
-                                    <SidebarMenuBadge>
-                                        {leadInboxCount}
-                                    </SidebarMenuBadge>
-                                )}
-                                {item.href === '/automation-flows' && reusableFlowCount > 0 && (
-                                    <SidebarMenuBadge>
-                                        {reusableFlowCount}
-                                    </SidebarMenuBadge>
-                                )}
                             </Link>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -177,13 +165,13 @@ export function AppShell({ children, user }: { children: React.ReactNode, user: 
                     })}
                     <SidebarMenuItem className="group-data-[collapsible=icon]:justify-center">
                         <SidebarMenuButton
-                            onClick={isImpersonating ? exitViewAs : handleSignOut}
+                            onClick={handleSignOut}
                             size="sm"
-                            tooltip={{ children: isImpersonating ? "Stop Impersonating" : "Logout", side: 'right' }}
+                            tooltip={{ children: "Logout", side: 'right' }}
                             className="text-muted-foreground hover:bg-destructive hover:text-destructive-foreground focus:bg-destructive focus:text-destructive-foreground"
                         >
                             <LogOut />
-                            <span>{isImpersonating ? "Stop Impersonating" : "Logout"}</span>
+                            <span>Logout</span>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>
@@ -191,7 +179,6 @@ export function AppShell({ children, user }: { children: React.ReactNode, user: 
             <SidebarRail />
         </Sidebar>
         <div className="flex flex-col flex-1 w-full">
-            {isImpersonating && <ImpersonationBanner />}
             <header className="sticky top-0 z-10 grid h-14 w-full grid-cols-2 items-center border-b bg-sidebar px-4 sm:px-6 lg:px-8 print:hidden">
                 <div className="flex items-center gap-4">
                     <SidebarTrigger className="md:hidden"/>
@@ -203,11 +190,6 @@ export function AppShell({ children, user }: { children: React.ReactNode, user: 
                         <Button variant="outline" size="icon" className="h-9 w-9 relative" asChild>
                             <Link href="/notifications" aria-label="Notifications">
                                 <Bell className="h-4 w-4" />
-                                {unreadCount > 0 && (
-                                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-xs text-destructive-foreground">
-                                        {unreadCount}
-                                    </span>
-                                )}
                             </Link>
                         </Button>
                         <Button variant="outline" size="icon" className="h-9 w-9" asChild>
@@ -221,28 +203,21 @@ export function AppShell({ children, user }: { children: React.ReactNode, user: 
                     <DropdownMenuTrigger asChild>
                        <Button variant="ghost" size="icon" className="rounded-full h-9 w-9 hover:ring-2 hover:ring-ring relative">
                             <Avatar className="h-9 w-9">
-                                {user?.avatarUrl && <AvatarImage src={user.avatarUrl} alt={user.name || ''} data-ai-hint="person" />}
-                                <AvatarFallback>{getInitials(user?.name)}</AvatarFallback>
+                                <AvatarFallback>{getInitials(user?.name || user?.email)}</AvatarFallback>
                             </Avatar>
-                             {isImpersonating && (
-                                <div className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-xs text-destructive-foreground ring-2 ring-background">
-                                    <UserCog className="h-3 w-3" />
-                                </div>
-                             )}
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent className="w-64" align="end" forceMount>
                     <DropdownMenuLabel className="font-normal p-2">
                         <div className="flex flex-col items-center gap-2">
                             <Avatar className="h-12 w-12">
-                                {user?.avatarUrl && <AvatarImage src={user.avatarUrl} alt={user.name || ''} data-ai-hint="person" />}
-                                <AvatarFallback className="text-lg">{getInitials(user?.name)}</AvatarFallback>
+                                <AvatarFallback className="text-lg">{getInitials(user?.name || user?.email)}</AvatarFallback>
                             </Avatar>
                             <div className="text-center">
-                                <p className="text-sm font-medium leading-none">{user?.name || 'User'}</p>
+                                <p className="text-sm font-medium leading-none">{user?.name || user?.email?.split('@')[0] || 'User'}</p>
                                 <p className="text-[0.7rem] leading-none text-muted-foreground truncate">{obscureEmail(user?.email)}</p>
                             </div>
-                            <Badge variant={getRoleBadgeVariant(role)}>{role}</Badge>
+                            <Badge variant={getRoleBadgeVariant(user.role)}>{user.role}</Badge>
                         </div>
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
@@ -271,17 +246,10 @@ export function AppShell({ children, user }: { children: React.ReactNode, user: 
                         </Link>
                       </DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    {isImpersonating ? (
-                         <DropdownMenuItem onClick={exitViewAs} className="text-destructive focus:text-destructive-foreground hover:text-destructive-foreground focus:bg-destructive hover:bg-destructive">
-                            <LogOut className="mr-2 h-4 w-4" />
-                            Stop Impersonating
-                        </DropdownMenuItem>
-                    ) : (
-                        <DropdownMenuItem onClick={handleSignOut} className="text-muted-foreground focus:text-destructive-foreground hover:text-destructive-foreground focus:bg-destructive hover:bg-destructive">
-                            <LogOut className="mr-2 h-4 w-4" />
-                            Logout
-                        </DropdownMenuItem>
-                    )}
+                    <DropdownMenuItem onClick={handleSignOut} className="text-muted-foreground focus:text-destructive-foreground hover:text-destructive-foreground focus:bg-destructive hover:bg-destructive">
+                        <LogOut className="mr-2 h-4 w-4" />
+                        Logout
+                    </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
                 </div>

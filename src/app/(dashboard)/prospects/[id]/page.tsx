@@ -5,7 +5,7 @@ import { ProspectPageSkeleton } from '@/components/prospects/prospect-page-skele
 import { ProspectDetails } from '@/components/prospects/prospect-details';
 import { getProspect, getCampaign } from '@/lib/data';
 import { getUserProfile } from '@/lib/data';
-import { onAuthStateChangedHelper } from '@/lib/firebase/auth';
+import { onAuthStateChanged } from '@/lib/auth';
 import type { Prospect } from '@/lib/types';
 
 interface SingleProspectPageProps {

@@ -21,7 +21,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useRole } from '@/hooks/use-role';
-import { signOut } from '@/lib/firebase/auth';
+import { signOut } from '@/lib/auth';
 import type { UserProfile } from '@/lib/types';
 import { cn, obscureEmail } from '@/lib/utils';
 import { Breadcrumbs } from '@/components/layout/breadcrumbs';
