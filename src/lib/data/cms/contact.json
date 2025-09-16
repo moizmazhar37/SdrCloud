@@ -1,0 +1,13 @@
+
+{
+  "hero": {
+    "title": "Get in Touch",
+    "subtitle": "Whether you have a question about features, trials, pricing, or anything else, our team is ready to answer all your questions."
+  },
+  "contactInfo": {
+    "address": "456 AI Boulevard, Metropolis, USA 12345",
+    "generalEmail": "contact@sdrcloud.ai",
+    "salesEmail": "sales@sdrcloud.ai",
+    "phone": "+1 (800) 555-0199"
+  }
+}

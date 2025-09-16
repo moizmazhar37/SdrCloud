@@ -1,0 +1,55 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper function to check if a user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Allow users to read and write their own profile
+    match /users/{userId} {
+      allow read, write: if request.auth.uid == userId;
+    }
+
+    // Allow authenticated users to read campaigns and customers
+    match /campaigns/{campaignId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated(); // More specific rules would be needed for production
+    }
+
+    match /customers/{customerId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated(); // More specific rules would be needed for production
+    }
+
+    // Allow read access for public CMS content
+    match /cms_about/{docId} { allow read: if true; allow write: if isAuthenticated(); }
+    match /cms_platform/{docId} { allow read: if true; allow write: if isAuthenticated(); }
+    match /cms_faq/{docId} { allow read: if true; allow write: if isAuthenticated(); }
+    match /cms_personalized_videos/{docId} { allow read: if true; allow write: if isAuthenticated(); }
+    match /cms_personalized_landing_pages/{docId} { allow read: if true; allow write: if isAuthenticated(); }
+    match /cms_visitor_vault/{docId} { allow read: if true; allow write: if isAuthenticated(); }
+    match /cms_pricing/{docId} { allow read: if true; allow write: if isAuthenticated(); }
+    match /cms_careers/{docId} { allow read: if true; allow write: if isAuthenticated(); }
+    match /cms_contact/{docId} { allow read: if true; allow write: if isAuthenticated(); }
+    match /cms_watch_demo/{docId} { allow read: if true; allow write: if isAuthenticated(); }
+    match /cms_home/{docId} { allow read: if true; allow write: if isAuthenticated(); }
+    match /cms_legal/{docId} { allow read: if true; allow write: if isAuthenticated(); }
+    match /cms_cookies/{docId} { allow read: if true; allow write: if isAuthenticated(); }
+    
+    // Help articles can be read by anyone
+    match /helpArticles/{articleId} {
+      allow read: if true;
+      allow write: if isAuthenticated(); // Only admins should write
+    }
+
+    // Other collections should be scoped to the user/customer
+    // This requires a 'companyId' or 'userId' field on the documents
+    // For now, we will allow authenticated access for demo purposes
+    match /{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}

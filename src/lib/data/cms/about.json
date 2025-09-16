@@ -1,0 +1,31 @@
+
+{
+  "hero": {
+    "title": "We are Building the Future of Sales",
+    "subtitle": "At SDRCloud.AI, we believe that the most powerful sales teams are a blend of human expertise and artificial intelligence. Our mission is to augment sales professionals, not replace them."
+  },
+  "mission": {
+    "title": "Our Mission",
+    "description": "To empower sales teams with intelligent, autonomous AI agents that handle the repetitive, time-consuming tasks of prospecting and outreach, allowing humans to focus on what they do best: building relationships and closing deals. We are committed to creating a future where every sales professional has an AI partner to help them succeed.",
+    "image": "https://placehold.co/600x400.png",
+    "imageHint": "team collaboration"
+  },
+  "coreValues": {
+    "title": "Our Core Values",
+    "subtitle": "The principles that guide every decision we make.",
+    "items": [
+      {
+        "title": "Innovate with Purpose",
+        "description": "We build tools that solve real-world sales challenges, focusing on impact over novelty."
+      },
+      {
+        "title": "Human-Centric AI",
+        "description": "Our technology is designed to enhance human capabilities, not replace them. We prioritize collaboration between people and AI."
+      },
+      {
+        "title": "Unwavering Integrity",
+        "description": "We are committed to ethical practices, data privacy, and transparency in everything we do."
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+
+{
+  "hero": {
+    "title": "Create <strong>Personalized Videos</strong> at Scale",
+    "subtitle": "Engage prospects like never before. Generate thousands of unique, one-to-one videos that speak directly to each lead's pain points and interests.",
+    "ctaText": "Get Started Now",
+    "ctaLink": "/signup"
+  },
+  "howItWorks": {
+    "title": "From a Prompt to a Personalized Video in Seconds",
+    "subtitle": "Our AI video generation is designed to be powerful yet simple to use.",
+    "steps": [
+      {
+        "title": "Choose a Template",
+        "description": "Start with a pre-designed template or create your own with custom scenes, branding, and calls-to-action.",
+        "image": "https://placehold.co/500x300.png",
+        "imageHint": "video template gallery"
+      },
+      {
+        "title": "Provide Context",
+        "description": "Give the AI a prompt, a URL, or a document. Our agent analyzes the context to understand the prospect and the goal of the video.",
+        "image": "https://placehold.co/500x300.png",
+        "imageHint": "data analysis chart"
+      },
+      {
+        "title": "Generate & Distribute",
+        "description": "The AI generates a unique video for every prospect in your campaign, complete with dynamic text, images, and a realistic AI-generated voiceover.",
+        "image": "https://placehold.co/500x300.png",
+        "imageHint": "network connections"
+      }
+    ]
+  },
+  "benefits": {
+    "title": "Why AI-Generated Video?",
+    "subtitle": "Stand out in a crowded inbox and capture your prospect's attention.",
+    "items": [
+      {
+        "title": "Boost Engagement",
+        "description": "Videos in emails have been shown to increase click-through rates by up to 300%."
+      },
+      {
+        "title": "Scale Personalization",
+        "description": "Create a unique, personal connection with thousands of prospects simultaneously."
+      },
+      {
+        "title": "Accelerate Your Pipeline",
+        "description": "Move leads from awareness to decision faster with compelling, relevant video content."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Ready to Press Play on Your Pipeline?",
+    "subtitle": "See how personalized video can transform your outreach strategy.",
+    "buttonText": "Request a Demo",
+    "buttonLink": "/watch-demo"
+  }
+}

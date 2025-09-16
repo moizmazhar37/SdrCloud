@@ -1,0 +1,59 @@
+
+{
+  "hero": {
+    "title": "Pricing That Scales With You",
+    "subtitle": "Choose the plan that's right for your team. No hidden fees, just predictable pricing that grows as you do."
+  },
+  "tiers": [
+    {
+      "name": "SMB",
+      "tierLabel": "For small teams",
+      "monthlyPrice": 995,
+      "minAgents": 1,
+      "maxAgents": 9,
+      "creditsPerAgent": 2000,
+      "description": "Get started with our core AI capabilities for prospecting and outreach.",
+      "features": [
+        "1 AI Agent per User",
+        "Email & SMS Outreach",
+        "Standard CRM Integration",
+        "Basic Analytics"
+      ],
+      "cta": "Get Started"
+    },
+    {
+      "name": "Mid-Market",
+      "tierLabel": "Most popular",
+      "monthlyPrice": 895,
+      "minAgents": 10,
+      "maxAgents": 39,
+      "creditsPerAgent": 2500,
+      "description": "A comprehensive suite of tools for growing sales teams.",
+      "features": [
+        "Everything in SMB, plus:",
+        "Voice & AI Video Generation",
+        "Visitor Vault",
+        "Advanced CRM Integration",
+        "Full Analytics Suite"
+      ],
+      "cta": "Get Started"
+    },
+    {
+      "name": "Enterprise",
+      "tierLabel": "For large teams",
+      "monthlyPrice": 795,
+      "minAgents": 40,
+      "maxAgents": 100,
+      "creditsPerAgent": 3000,
+      "description": "Unlock the full power of our platform with enterprise-grade features.",
+      "features": [
+        "Everything in Mid-Market, plus:",
+        "Personalized Landing Pages",
+        "Advanced API Access",
+        "Dedicated Account Manager",
+        "Custom Onboarding & Training"
+      ],
+      "cta": "Contact Sales"
+    }
+  ]
+}

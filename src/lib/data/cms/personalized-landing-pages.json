@@ -1,0 +1,56 @@
+
+{
+  "hero": {
+    "title": "1-to-1 Landing Pages for High-Value Prospects",
+    "subtitle": "Turn every outreach into a unique experience. Automatically generate personalized High-Value Offer (HVO) pages that are tailored to each prospect's company, role, and needs.",
+    "cta1_text": "Get Started Now",
+    "cta1_link": "/signup",
+    "cta2_text": "Watch a Demo",
+    "cta2_link": "/watch-demo"
+  },
+  "features": {
+    "title": "Dynamic Content, Maximum Impact",
+    "subtitle": "Our AI agents build each page on the fly, ensuring every prospect feels like it was made just for them.",
+    "items": [
+      {
+        "title": "Dynamic Text & Images",
+        "description": "Personalize headlines, body copy, and images with data from your CRM or our enrichment engine.",
+        "image": "https://placehold.co/500x300.png"
+      },
+      {
+        "title": "CRM Integration",
+        "description": "Pull in data from Salesforce or HubSpot to create a seamless, personalized experience based on past interactions.",
+        "image": "https://placehold.co/500x300.png"
+      },
+      {
+        "title": "AI-Generated Content",
+        "description": "Let our AI write compelling copy and value propositions tailored to the prospect's industry and pain points.",
+        "image": "https://placehold.co/500x300.png"
+      }
+    ]
+  },
+  "benefits": {
+    "title": "Convert More High-Value Leads",
+    "subtitle": "Personalization at this level shows prospects you've done your homework.",
+    "items": [
+      {
+        "title": "Increase Conversions",
+        "description": "Personalized CTAs and content have been shown to lift conversion rates by over 200%."
+      },
+      {
+        "title": "Higher Engagement",
+        "description": "Capture your prospect's attention and keep it with content that speaks directly to them."
+      },
+      {
+        "title": "Shorter Sales Cycles",
+        "description": "Answer questions and overcome objections before they even come up by providing hyper-relevant information."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Ready to Make Every Prospect Feel Like Your Only Prospect?",
+    "subtitle": "See the power of one-to-one marketing at scale.",
+    "buttonText": "Request a Demo",
+    "buttonLink": "/watch-demo"
+  }
+}

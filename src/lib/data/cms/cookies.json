@@ -1,0 +1,36 @@
+
+{
+  "bannerStyle": "bar",
+  "position": "bottom-right",
+  "mainTitle": "We use cookies",
+  "mainDescription": "We use cookies to enhance your browsing experience and to analyze our traffic. By clicking \"Accept All\", you consent to our use of cookies.",
+  "acceptButtonText": "Accept All",
+  "declineButtonText": "Decline",
+  "manageButtonText": "Manage Cookies",
+  "preferencesTitle": "Cookie Preferences",
+  "preferencesDescription": "Manage your cookie settings below. You can enable or disable different types of cookies.",
+  "saveButtonText": "Save Preferences",
+  "cookieCategories": [
+    {
+      "id": "strictly-necessary",
+      "name": "Strictly Necessary",
+      "description": "These cookies are essential for the website to function and cannot be switched off.",
+      "isEditable": false,
+      "isEnabled": true
+    },
+    {
+      "id": "analytics",
+      "name": "Analytics",
+      "description": "These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our site.",
+      "isEditable": true,
+      "isEnabled": true
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing & Advertising",
+      "description": "These cookies may be set through our site by our advertising partners to build a profile of your interests and show you relevant adverts on other sites.",
+      "isEditable": true,
+      "isEnabled": false
+    }
+  ]
+}

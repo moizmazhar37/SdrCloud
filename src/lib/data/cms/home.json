@@ -1,0 +1,91 @@
+
+{
+  "hero": {
+    "title": "Multiply Your Sales Team with AI Agents",
+    "subtitle": "Our AI-powered sales agents handle top-of-funnel prospecting, personalized outreach, and lead qualification, freeing up your team to focus on closing deals.",
+    "cta1": "Get Started",
+    "cta1_link": "/signup",
+    "cta2": "Watch Demo",
+    "cta2_link": "/watch-demo",
+    "image": "https://firebasestorage.googleapis.com/v0/b/sdrcloud-ai-new-mcbqj.firebasestorage.app/o/Hero%20Image.png?alt=media&token=dcdde7fc-8aa4-44e7-96c6-9ed50c89100b"
+  },
+  "features": {
+    "title": "The Modern Sales Stack, Reimagined",
+    "subtitle": "Leverage the power of AI to automate the most time-consuming parts of the sales process.",
+    "items": [
+      {
+        "title": "Autonomous Prospecting",
+        "description": "AI agents identify and qualify leads from a vast network of data sources."
+      },
+      {
+        "title": "Personalized Outreach",
+        "description": "Generate hyper-personalized emails, texts, and even voice messages at scale."
+      },
+      {
+        "title": "Real-time Adaptation",
+        "description": "Agents learn from every interaction to optimize their approach and maximize conversions."
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "Launch Your AI Sales Team in Minutes",
+    "subtitle": "Our platform is designed for simplicity and power. Get up and running with just a few clicks.",
+    "image": "https://placehold.co/600x400.png",
+    "steps": [
+      {
+        "title": "Connect Your Data",
+        "description": "Integrate with your CRM or upload a list to give your agents the context they need."
+      },
+      {
+        "title": "Define Your Campaign",
+        "description": "Set your goals, choose your channels, and define the rules of engagement."
+      },
+      {
+        "title": "Deploy Your Agents",
+        "description": "Unleash your AI team and watch them fill your pipeline with qualified leads."
+      }
+    ]
+  },
+  "omniChannel": {
+    "title": "Meet Prospects Where They Are",
+    "subtitle": "Our AI agents are equipped to engage prospects across all the channels that matter, ensuring you never miss an opportunity.",
+    "items": [
+      { "label": "Emails" },
+      { "label": "Calls" },
+      { "label": "Texts" },
+      { "label": "Videos" },
+      { "label": "Websites" },
+      { "label": "Documents / Guides" }
+    ],
+    "singleViewTitle": "A Single View of Every Interaction",
+    "singleViewSubtitle": "No more switching between tabs. Get a complete, chronological view of every touchpoint, from the first email to the final call, all in one place.",
+    "singleViewImage": "https://placehold.co/600x400.png"
+  },
+  "testimonials": [
+    {
+      "quote": "SDRCloud.AI has revolutionized our top-of-funnel. Our sales team can now focus exclusively on high-intent leads, and our pipeline has never been healthier.",
+      "name": "Sarah Johnson",
+      "title": "VP of Sales, Innovate Inc.",
+      "avatar": "https://placehold.co/100x100.png"
+    },
+    {
+      "quote": "The level of personalization the AI agents can achieve is astounding. We're seeing engagement rates we never thought possible.",
+      "name": "Michael Chen",
+      "title": "Head of Growth, Apex Solutions",
+      "avatar": "https://placehold.co/100x100.png"
+    },
+    {
+      "quote": "Our cost per lead has dropped by 40% since implementing SDRCloud.AI. It's an essential part of our sales stack now.",
+      "name": "Emily Rodriguez",
+      "title": "Marketing Director, QuantumLeap",
+      "avatar": "https://placehold.co/100x100.png"
+    }
+  ],
+  "finalCta": {
+    "title": "Ready to Supercharge Your Sales?",
+    "cta1_text": "Get Started for Free",
+    "cta1_link": "/signup",
+    "cta2_text": "Talk to Sales",
+    "cta2_link": "/contact"
+  }
+}

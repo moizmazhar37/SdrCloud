@@ -1,0 +1,61 @@
+
+{
+  "hero": {
+    "title": "The Ultimate AI Sales Platform",
+    "subtitle": "Go beyond simple automation. SDRCloud.AI provides a comprehensive suite of tools to build, manage, and scale your AI-driven sales force."
+  },
+  "platformPillars": {
+    "title": "A Unified Platform for AI-Powered Growth",
+    "subtitle": "We've integrated every tool you need to turn AI from a buzzword into your biggest competitive advantage.",
+    "items": [
+      {
+        "title": "Goal-Driven Automation",
+        "description": "Define your objectives—like booking demos or closing deals—and our AI agents will optimize their strategies to achieve them.",
+        "image": "https://placehold.co/500x300.png"
+      },
+      {
+        "title": "Autonomous Agents",
+        "description": "Deploy AI agents that can work 24/7, engaging leads, answering questions, and scheduling meetings without human intervention.",
+        "image": "https://placehold.co/500x300.png"
+      },
+      {
+        "title": "Deep Personalization Engine",
+        "description": "Our platform synthesizes data from dozens of sources to create one-to-one messaging that resonates with each individual prospect.",
+        "image": "https://placehold.co/500x300.png"
+      },
+      {
+        "title": "Actionable Analytics",
+        "description": "Get real-time insights into what's working and what's not. Track agent performance, campaign ROI, and overall pipeline health.",
+        "image": "https://placehold.co/500x300.png"
+      }
+    ]
+  },
+  "coreFeatures": {
+    "title": "Everything You Need to Scale",
+    "subtitle": "From lead identification to closing the deal, our platform has you covered.",
+    "items": [
+      {
+        "title": "Omni-Channel Outreach",
+        "description": "Engage prospects on email, SMS, voice, and social media."
+      },
+      {
+        "title": "Visitor Vault",
+        "description": "Identify anonymous website visitors and turn them into qualified leads."
+      },
+      {
+        "title": "1-to-1 HVO Pages",
+        "description": "Generate personalized landing pages and videos for high-value prospects."
+      },
+      {
+        "title": "CRM Integration",
+        "description": "Sync all data seamlessly with Salesforce, HubSpot, and other major CRMs."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Ready to Build Your AI Sales Team?",
+    "subtitle": "Discover how SDRCloud.AI can transform your sales process.",
+    "buttonText": "Watch a Demo",
+    "buttonLink": "/watch-demo"
+  }
+}

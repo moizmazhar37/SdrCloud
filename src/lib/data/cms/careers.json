@@ -1,0 +1,30 @@
+
+{
+  "hero": {
+    "title": "Join Our Mission",
+    "subtitle": "We are looking for passionate, innovative individuals to help us build the future of sales. Explore our open roles and find where you fit in."
+  },
+  "jobOpenings": [
+    {
+      "title": "Senior Backend Engineer (AI)",
+      "department": "Engineering",
+      "location": "Remote",
+      "description": "Design and build the core infrastructure for our AI sales agents. Experience with large-scale systems and machine learning is a must.",
+      "applyLink": "#"
+    },
+    {
+      "title": "Product Manager, AI Agents",
+      "department": "Product",
+      "location": "San Francisco, CA",
+      "description": "Define the roadmap and strategy for our autonomous agent capabilities. Deep understanding of sales processes and AI required.",
+      "applyLink": "#"
+    },
+    {
+      "title": "Enterprise Account Executive",
+      "department": "Sales",
+      "location": "New York, NY",
+      "description": "Drive new business and manage relationships with our largest customers. Proven track record in enterprise SaaS sales.",
+      "applyLink": "#"
+    }
+  ]
+}

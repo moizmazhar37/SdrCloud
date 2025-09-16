@@ -1,0 +1,21 @@
+
+{
+  "faqs": [
+    {
+      "question": "How does the AI personalize outreach?",
+      "answer": "<p>Our AI analyzes a combination of your internal data (CRM, product usage) and external data sources (social media, news articles) to understand each prospect's context. It then generates messages that are relevant to their industry, role, and recent activities.</p>"
+    },
+    {
+      "question": "Is my data secure?",
+      "answer": "<p>Absolutely. We are SOC 2 Type II certified and use industry-leading encryption for all data, both at rest and in transit. Your data is used exclusively to train your private AI models and is never shared.</p>"
+    },
+    {
+      "question": "Can I customize the AI agent's behavior?",
+      "answer": "<p>Yes. You have full control over the campaign rules, including the maximum number of touches per day, the channels to use, and the specific messaging frameworks. You can provide training documents and URLs to further refine its knowledge.</p>"
+    },
+    {
+      "question": "What CRMs do you integrate with?",
+      "answer": "<p>We offer native integrations with Salesforce and HubSpot. For other CRMs, we provide a robust API and support connections through platforms like Zapier.</p>"
+    }
+  ]
+}

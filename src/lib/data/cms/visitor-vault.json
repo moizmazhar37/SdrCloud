@@ -1,0 +1,61 @@
+
+{
+  "hero": {
+    "title": "Identify Anonymous Website Visitors",
+    "subtitle": "Turn your website's hidden pipeline into your biggest source of leads. Visitor Vault identifies the companies on your site, even if they never fill out a form.",
+    "cta1_text": "Get Started Now",
+    "cta1_link": "/signup",
+    "cta2_text": "Watch a Demo",
+    "cta2_link": "/watch-demo"
+  },
+  "howItWorks": {
+    "title": "How We Uncover Your Hidden Leads",
+    "subtitle": "Our four-step process turns anonymous traffic into actionable sales intelligence.",
+    "items": [
+      {
+        "title": "Install Our Script",
+        "description": "Add a single line of code to your website. It's lightweight and won't slow down your site."
+      },
+      {
+        "title": "De-anonymize Visitors",
+        "description": "We match IP addresses to our extensive database of companies and business contacts."
+      },
+      {
+        "title": "Enrich with Data",
+        "description": "We provide firmographic data, contact information for key decision-makers, and website activity."
+      },
+      {
+        "title": "Automate Outreach",
+        "description": "Trigger your AI sales agents to automatically engage with prospects from identified companies."
+      }
+    ]
+  },
+  "features": {
+    "title": "The Intelligence You Need to Act Fast",
+    "subtitle": "Don't just see who's visiting. Understand their intent and engage them instantly.",
+    "items": [
+      {
+        "title": "Real-time Alerts",
+        "description": "Get instant notifications in Slack or email when a target account visits your site."
+      },
+      {
+        "title": "Detailed Visitor History",
+        "description": "See every page a visitor has viewed, giving you the context to have a relevant conversation."
+      },
+      {
+        "title": "Ideal Customer Profile (ICP) Fit",
+        "description": "Our AI scores visitors against your ICP, so your team can focus on the best-fit leads."
+      },
+      {
+        "title": "Automatic CRM Sync",
+        "description": "Create new leads or update existing contacts in Salesforce and HubSpot automatically."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Stop Losing Leads You Didn't Know You Had",
+    "subtitle": "Start identifying your anonymous website visitors today.",
+    "buttonText": "Request a Demo",
+    "buttonLink": "/watch-demo"
+  }
+}

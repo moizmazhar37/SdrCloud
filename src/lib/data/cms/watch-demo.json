@@ -1,0 +1,45 @@
+
+{
+  "gate": {
+    "title": "Watch the SDRCloud.AI Demo",
+    "subtitle": "See how our AI sales agents can transform your prospecting and lead generation. Enter your details to get instant access to our demo library."
+  },
+  "videos": [
+    {
+      "id": 1,
+      "title": "Platform Overview (2:45)",
+      "description": "A complete walkthrough of the SDRCloud.AI platform, from campaign creation to analytics.",
+      "duration": "2:45",
+      "image": "https://placehold.co/500x300.png",
+      "imageHint": "dashboard user interface",
+      "videoUrl": "#"
+    },
+    {
+      "id": 2,
+      "title": "Creating Your First AI Agent (1:30)",
+      "description": "Learn how to configure and train a new AI agent in under two minutes.",
+      "duration": "1:30",
+      "image": "https://placehold.co/500x300.png",
+      "imageHint": "robot illustration",
+      "videoUrl": "#"
+    },
+    {
+      "id": 3,
+      "title": "Personalized Video Generation (3:15)",
+      "description": "A deep dive into our AI video tool. See how to create personalized videos at scale.",
+      "duration": "3:15",
+      "image": "https://placehold.co/500x300.png",
+      "imageHint": "video play button",
+      "videoUrl": "#"
+    },
+    {
+      "id": 4,
+      "title": "Visitor Vault in Action (2:10)",
+      "description": "See how we identify anonymous website visitors and turn them into actionable leads.",
+      "duration": "2:10",
+      "image": "https://placehold.co/500x300.png",
+      "imageHint": "magnifying glass",
+      "videoUrl": "#"
+    }
+  ]
+}
